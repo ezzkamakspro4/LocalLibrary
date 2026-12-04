@@ -2,11 +2,11 @@
 
 {% block content %}
 
-<h1>Delete Автор: {{ author }}</h1>
+<h1>Удаление автора: {{ author }}</h1>
 
 {% if author.book_set.all %}
 
-<p>You can't delete this author until all their books have been deleted:</p>
+<p>Удаление недоступно, пока с автором связаны книги:</p>
 <ul>
   {% for book in author.book_set.all %}
     <li><a href="{% url 'book-detail' book.pk %}">{{book}}</a> ({{ book.bookinstance_set.count }})</li>
@@ -14,12 +14,12 @@
 </ul>
 
 {% else %}
-<p>Are you sure you want to delete the author?</p>
+<p>Удалить запись об этом авторе?</p>
 
 <form action="" method="POST">
   {% csrf_token %}
-  <input type="submit" action="" value="Yes, delete.">
+  <input type="submit" value="Удалить">
 </form>
 {% endif %}
-
+<a href="{{ author.get_absolute_url }}">Вернуться к автору</a>
 {% endblock %}
