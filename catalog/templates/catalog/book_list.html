@@ -1,0 +1,26 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+    <h1>Каталог книг</h1>
+
+    <form method="get">
+      <label for="q">Название или его фрагмент</label>
+      <input id="q" name="q" value="{{ request.GET.q }}">
+      <button>Найти</button>
+    </form>
+    {% if book_list %}
+    <ul>
+
+      {% for book in book_list %}
+      <li>
+        <a href="{{ book.get_absolute_url }}">{{ book.title }}</a> ({{book.author}})
+      </li>
+      {% endfor %}
+
+    </ul>
+
+    {% else %}
+      <p>Книги не найдены.</p>
+    {% endif %}       
+{% endblock %}
+

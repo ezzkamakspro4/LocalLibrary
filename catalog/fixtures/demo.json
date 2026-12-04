@@ -1,0 +1,87 @@
+[
+  {
+    "model": "catalog.language",
+    "pk": 1,
+    "fields": {
+      "name": "Русский"
+    }
+  },
+  {
+    "model": "catalog.genre",
+    "pk": 1,
+    "fields": {
+      "name": "Проза"
+    }
+  },
+  {
+    "model": "catalog.author",
+    "pk": 1,
+    "fields": {
+      "first_name": "Александр",
+      "last_name": "Пушкин"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 1,
+    "fields": {
+      "title": "Капитанская дочка",
+      "author": 1,
+      "summary": "История Петра Гринёва в годы восстания Пугачёва.",
+      "isbn": "9780000000001",
+      "genre": [
+        1
+      ],
+      "language": 1
+    }
+  },
+  {
+    "model": "catalog.author",
+    "pk": 2,
+    "fields": {
+      "first_name": "Николай",
+      "last_name": "Гоголь"
+    }
+  },
+  {
+    "model": "catalog.book",
+    "pk": 2,
+    "fields": {
+      "title": "Шинель",
+      "author": 2,
+      "summary": "Петербургская повесть о мелком чиновнике и его мечте о новой шинели.",
+      "isbn": "9780000000002",
+      "genre": [
+        1
+      ],
+      "language": 1
+    }
+  },
+  {
+    "model": "catalog.bookinstance",
+    "pk": "00000000-0000-4000-8000-000000000001",
+    "fields": {
+      "book": 1,
+      "status": "a",
+      "imprint": "Учебный фонд"
+    }
+  },
+  {
+    "model": "catalog.bookinstance",
+    "pk": "00000000-0000-4000-8000-000000000002",
+    "fields": {
+      "book": 1,
+      "status": "m",
+      "imprint": "Учебный фонд"
+    }
+  },
+  {
+    "model": "catalog.bookinstance",
+    "pk": "00000000-0000-4000-8000-000000000003",
+    "fields": {
+      "book": 2,
+      "status": "a",
+      "imprint": "Учебный фонд"
+    }
+  }
+]
