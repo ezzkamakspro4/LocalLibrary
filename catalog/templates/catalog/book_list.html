@@ -7,6 +7,7 @@
       <label for="q">Название или его фрагмент</label>
       <input id="q" name="q" value="{{ request.GET.q }}">
       <button>Найти</button>
+      {% if request.GET.q %}<a href="{% url 'books' %}">Сбросить поиск</a>{% endif %}
     </form>
     {% if book_list %}
     <ul>
